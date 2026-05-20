@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env.local
+cafe.db-journal
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.next
+out/

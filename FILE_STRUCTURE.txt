@@ -1,0 +1,159 @@
+СТРУКТУРА ФАЙЛОВ ПРОЕКТА
+========================
+
+Cafe/
+│
+├── 📄 ДОКУМЕНТАЦИЯ (начните с START_HERE.txt!)
+│   ├── START_HERE.txt          ← 👈 НАЧНИТЕ ОТСЮДА
+│   ├── QUICKSTART.md           ← Быстрый старт (30 сек)
+│   ├── SETUP.md                ← Полные инструкции
+│   ├── README.md               ← API документация
+│   ├── PROJECT_SUMMARY.md      ← Техническое описание
+│   ├── FILE_STRUCTURE.txt      ← Этот файл
+│   └── .gitignore              ← Файлы для игнора git
+│
+├── 📦 КОНФИГУРАЦИЯ
+│   ├── package.json            ← npm скрипты & зависимости
+│   └── package-lock.json       ← Locked версии
+│
+├── 🔧 BACKEND (Express.js + SQLite)
+│   └── backend/
+│       ├── server.js           ← Главный сервер (Express)
+│       ├── database.js         ← SQLite инициализация
+│       ├── .env                ← Конфиг (JWT_SECRET)
+│       ├── middleware/
+│       │   └── auth.js         ← JWT верификация & роли
+│       └── routes/             ← API маршруты
+│           ├── auth.js         ← Login, register
+│           ├── menu.js         ← Menu CRUD
+│           ├── orders.js       ← Orders management
+│           └── bonuses.js      ← Bonuses system
+│
+├── 🎨 FRONTEND (React + Vite)
+│   └── frontend/
+│       ├── package.json        ← Frontend зависимости
+│       ├── vite.config.js      ← Vite конфиг (proxy)
+│       ├── index.html          ← HTML точка входа
+│       ├── eslint.config.js    ← Linter конфиг
+│       └── src/
+│           ├── main.jsx        ← React entry point
+│           ├── App.jsx         ← Главный компонент
+│           ├── App.css         ← Импорт всех стилей
+│           ├── api.js          ← Axios HTTP клиент
+│           │
+│           ├── pages/          ← Страницы приложения
+│           │   ├── LoginPage.jsx       ← Вход/Регистрация
+│           │   ├── CustomerPage.jsx    ← Кабинет покупателя
+│           │   └── SellerPage.jsx      ← Кабинет продавца
+│           │
+│           ├── components/     ← Переиспользуемые компоненты
+│           │   ├── Navbar.jsx         ← Навигационная шапка
+│           │   ├── MenuList.jsx       ← Список товаров
+│           │   └── Cart.jsx           ← Корзина товаров
+│           │
+│           └── styles/         ← CSS стили
+│               ├── Common.css          ← Общие стили
+│               ├── Auth.css            ← Стили логина
+│               ├── Customer.css        ← Стили покупателя
+│               ├── Seller.css          ← Стили продавца
+│               └── index.css           ← Глобальные стили
+│
+├── 💾 БАЗА ДАННЫХ
+│   └── cafe.db                 ← SQLite БД (создается автоматически)
+│
+└── 📁 ДРУГОЕ
+    └── node_modules/           ← Зависимости (не коммитить!)
+
+
+БЫСТРАЯ СПРАВКА ПО ФАЙЛАМ
+==========================
+
+BACKEND FILES:
+  backend/server.js         - 35 строк   (Express сервер)
+  backend/database.js       - 120 строк  (SQLite + демо)
+  backend/middleware/auth.js- 30 строк   (JWT)
+  backend/routes/auth.js    - 85 строк   (Аутентификация)
+  backend/routes/menu.js    - 85 строк   (Управление меню)
+  backend/routes/orders.js  - 185 строк  (Заказы)
+  backend/routes/bonuses.js - 70 строк   (Бонусы)
+
+FRONTEND FILES:
+  frontend/src/App.jsx                  - 45 строк   (Маршрутизация)
+  frontend/src/api.js                  - 55 строк   (Axios клиент)
+  frontend/src/pages/LoginPage.jsx      - 110 строк  (Вход)
+  frontend/src/pages/CustomerPage.jsx   - 185 строк  (Покупатель)
+  frontend/src/pages/SellerPage.jsx     - 240 строк  (Продавец)
+  frontend/src/components/Navbar.jsx    - 20 строк   (Шапка)
+  frontend/src/components/MenuList.jsx  - 35 строк   (Меню)
+  frontend/src/components/Cart.jsx      - 95 строк   (Корзина)
+  frontend/src/styles/*.css             - 1000+ строк (Стили)
+
+
+КОМАНДЫ ДЛЯ РАЗРАБОТКИ
+======================
+
+# Запустить всё сразу
+npm run dev
+
+# Запустить только backend
+npm run dev:backend
+
+# Запустить только frontend
+npm run dev:frontend
+
+# Собрать для production
+npm run build
+
+# Запустить production версию
+npm start
+
+
+КЛЮЧЕВЫЕ ПАПКИ И ФАЙЛЫ
+=====================
+
+backend/server.js          -> Запустить сервер, добавить routes
+backend/database.js        -> Изменить БД структуру
+backend/routes/            -> Добавить новые API endpoints
+frontend/src/pages/        -> Добавить новые страницы
+frontend/src/components/   -> Добавить новые компоненты
+frontend/src/styles/       -> Изменить дизайн
+
+
+КАК РАСШИРЯТЬ ПРОЕКТ
+====================
+
+Добавить новый товар:
+  -> Используйте кабинет продавца в приложении
+     или добавьте в backend/database.js
+
+Добавить новый API endpoint:
+  1. Создайте функцию в backend/routes/
+  2. Экспортируйте router в backend/server.js
+  3. Добавьте клиент в frontend/src/api.js
+  4. Используйте в компонентах
+
+Добавить новую страницу:
+  1. Создайте компонент в frontend/src/pages/
+  2. Добавьте маршрут в frontend/src/App.jsx
+  3. Добавьте CSS в frontend/src/styles/
+  4. Экспортируйте из App.jsx
+
+
+ВАЖНЫЕ ПЕРЕМЕННЫЕ
+=================
+
+Backend (.env):
+  PORT=5000                    -> Порт сервера
+  JWT_SECRET=cafe-secret-...   -> Секрет для JWT токенов
+  NODE_ENV=development         -> Окружение
+
+Frontend (vite.config.js):
+  port: 3000                   -> Порт для frontend
+  proxy: '/api' -> ':5000'     -> Проксировать API запросы
+
+
+ВСЁ ГОТОВО! 🎉
+==============
+
+Начните с START_HERE.txt или запустите:
+  npm run dev

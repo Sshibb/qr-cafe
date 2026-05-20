@@ -1,0 +1,266 @@
+/* Seller Page */
+.seller-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.seller-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.seller-container .content {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Orders Section */
+.orders-section {
+  padding: 1rem 0;
+}
+
+.orders-section h2 {
+  margin-bottom: 2rem;
+  font-size: 22px;
+  color: #333;
+}
+
+.orders-table {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-card-seller {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 2rem;
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+
+.order-card-seller:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.order-info h3 {
+  font-size: 18px;
+  color: #333;
+  margin: 0;
+}
+
+.order-info p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.order-info strong {
+  color: #333;
+}
+
+.items-list {
+  list-style: none;
+  padding: 0.5rem 0 0.5rem 1rem;
+  margin: 0.5rem 0;
+  font-size: 13px;
+}
+
+.items-list li {
+  margin: 0.25rem 0;
+  color: #555;
+}
+
+.items-list li:before {
+  content: "• ";
+  color: #667eea;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.order-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.status-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.status-group p {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.status-select {
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.status-select:hover {
+  border-color: #667eea;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.status-select.pending {
+  color: #856404;
+}
+
+.status-select.ready {
+  color: #155724;
+}
+
+.status-select.completed {
+  color: #0c5460;
+}
+
+/* Menu Section */
+.menu-section {
+  padding: 1rem 0;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.menu-header h2 {
+  font-size: 22px;
+  color: #333;
+  margin: 0;
+}
+
+.menu-form {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.menu-form .form-group {
+  margin-bottom: 0;
+}
+
+.menu-form button {
+  grid-column: 1 / -1;
+}
+
+.menu-list {
+  margin-top: 2rem;
+}
+
+.menu-list h3 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.menu-item-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.3s;
+}
+
+.menu-item-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #667eea;
+}
+
+.item-info {
+  flex-grow: 1;
+}
+
+.item-info h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.item-info .description {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.item-info .category {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 0.75rem;
+  background: #f5f5f5;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.item-info .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.btn-delete {
+  align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  .order-card-seller {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-form {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-items {
+    grid-template-columns: 1fr;
+  }
+}
